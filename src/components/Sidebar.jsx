@@ -1,4 +1,5 @@
 import React from 'react'
+import { NavLink } from 'react-router-dom'
 import { 
   Box, 
   Settings, 
@@ -15,12 +16,12 @@ import {
 
 const Sidebar = () => {
   const navItems = [
-    { icon: Layers, label: 'DashBoard', active: false, fontWeight: 'font-medium' },
-    { icon: Bookmark, label: 'Watchlist', active: false, fontWeight: 'font-light' },
-    { icon: BookOpen, label: 'Journal', active: false, fontWeight: 'font-light' },
-    { icon: Activity, label: 'Trades', active: true, fontWeight: 'font-light' },
-    { icon: Book, label: 'Plan', active: false, fontWeight: 'font-light' },
-    { icon: Layers, label: 'Accounts', active: false, fontWeight: 'font-light' }
+    { icon: Layers, label: 'DashBoard', path: '/dashboard', fontWeight: 'font-medium' },
+    { icon: Bookmark, label: 'Watchlist', path: '/watchlist', fontWeight: 'font-light' },
+    { icon: BookOpen, label: 'Journal', path: '/journal', fontWeight: 'font-light' },
+    { icon: Activity, label: 'Trades', path: '/trades', fontWeight: 'font-light' },
+    { icon: Book, label: 'Plan', path: '/plan', fontWeight: 'font-light' },
+    { icon: Layers, label: 'Accounts', path: '/accounts', fontWeight: 'font-light' }
   ]
 
   const moreLinks = [
@@ -70,24 +71,28 @@ const Sidebar = () => {
         <p className="px-2 text-xs font-medium text-slate-600 mb-2 uppercase tracking-wider">User Panel</p>
         
         {navItems.map((item, index) => (
-          <a 
+          <NavLink 
             key={index}
-            href="#" 
-            className={`flex items-center gap-3 transition-colors group rounded-lg pt-2.5 pr-3 pb-2.5 pl-3 ${
-              item.active 
+            to={item.path}
+            className={({ isActive }) => `flex items-center gap-3 transition-colors group rounded-lg pt-2.5 pr-3 pb-2.5 pl-3 ${
+              isActive 
                 ? 'text-blue-400 bg-blue-600/10 border-blue-500/20 border' 
                 : 'text-slate-400 hover:text-white hover:bg-white/5'
             }`}
           >
-            <item.icon 
-              className={`w-4 h-4 transition-colors ${item.active ? '' : 'group-hover:text-blue-400'}`} 
-              strokeWidth="1.5" 
-            />
-            <span className={`text-sm ${item.fontWeight}`}>{item.label}</span>
-            {item.active && (
-              <div className="bg-blue-500 w-1 h-4 rounded-full ml-auto shadow-[0_0_10px_rgba(59,130,246,0.8)]"></div>
+            {({ isActive }) => (
+              <>
+                <item.icon 
+                  className={`w-4 h-4 transition-colors ${isActive ? '' : 'group-hover:text-blue-400'}`} 
+                  strokeWidth="1.5" 
+                />
+                <span className={`text-sm ${item.fontWeight}`}>{item.label}</span>
+                {isActive && (
+                  <div className="bg-blue-500 w-1 h-4 rounded-full ml-auto shadow-[0_0_10px_rgba(59,130,246,0.8)]"></div>
+                )}
+              </>
             )}
-          </a>
+          </NavLink>
         ))}
 
         <div className="pt-6 pb-2">
