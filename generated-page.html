@@ -1,0 +1,1055 @@
+<html lang="en" class="dark"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block AI - Aleno Search Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Hiding scrollbar for sleek look while allowing scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-[#020408] text-slate-300 antialiased selection:bg-blue-500/30 selection:text-blue-200 overflow-hidden h-screen flex">
+
+    <!-- Sidebar -->
+    <aside class="w-72 border-r border-white/5 flex-col hidden lg:flex bg-[#03060D]">
+        <!-- Logo -->
+        <div class="flex pt-6 pr-6 pb-6 pl-6 gap-x-3 gap-y-3 items-center">
+            <div class="flex bg-gradient-to-br from-[#305fab] to-cyan-400 w-8 h-8 rounded-lg relative shadow-[0_0_15px_rgba(59,130,246,0.5)] items-center justify-center">
+                <i data-lucide="box" class="text-white w-5 h-5" stroke-width="1.5"></i>
+            </div>
+            <h1 class="text-lg font-medium text-white tracking-tight">TraderReview</h1>
+        </div>
+
+        <!-- User Profile Card -->
+        <div class="mx-4 mt-2 mb-6 p-4 rounded-xl bg-gradient-to-r from-blue-900/20 to-purple-900/20 border border-white/5 relative overflow-hidden group cursor-pointer hover:border-white/10 transition-all">
+            <div class="absolute top-0 right-0 p-2 opacity-50"><i data-lucide="settings" class="w-4 h-4"></i></div>
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 shadow-inner flex items-center justify-center text-white font-medium text-sm">
+                    Ox
+                </div>
+                <div class="">
+                    <div class="text-white text-sm font-medium">0x0d49...40fd</div>
+                    <div class="text-slate-500 text-xs mt-0.5 flex items-center gap-1">Ethereum <div class="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto no-scrollbar pr-4 pl-4 space-y-1">
+            <p class="px-2 text-xs font-medium text-slate-600 mb-2 uppercase tracking-wider">User Panel</p>
+
+            <a href="#" class="flex items-center gap-3 hover:text-white hover:bg-white/5 transition-colors group text-slate-400 rounded-lg pt-2.5 pr-3 pb-2.5 pl-3">
+                <i data-lucide="layers" class="w-4 h-4 group-hover:text-blue-400 transition-colors" stroke-width="1.5"></i>
+                <span class="text-sm font-medium">DashBoard</span>
+                
+            </a>
+            <a href="#" class="flex items-center gap-3 hover:text-white hover:bg-white/5 transition-colors group text-slate-400 rounded-lg pt-2.5 pr-3 pb-2.5 pl-3">
+                <i data-lucide="bookmark" class="w-4 h-4 group-hover:text-blue-400 transition-colors" stroke-width="1.5"></i>
+                <span class="text-sm font-light">Watchlist</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 hover:text-white hover:bg-white/5 transition-colors group text-slate-400 rounded-lg pt-2.5 pr-3 pb-2.5 pl-3">
+                <i data-lucide="book-open" class="w-4 h-4 group-hover:text-blue-400 transition-colors" stroke-width="1.5"></i>
+                <span class="text-sm font-light">Journal</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 text-blue-400 bg-blue-600/10 border-blue-500/20 border rounded-lg pt-2.5 pr-3 pb-2.5 pl-3">
+                <i data-lucide="activity" class="w-4 h-4 group-hover:text-blue-400 transition-colors" stroke-width="1.5"></i>
+                <span class="text-sm font-light">Trades</span>
+                <div class="bg-blue-500 w-1 h-4 rounded-full ml-auto shadow-[0_0_10px_rgba(59,130,246,0.8)]"></div>
+            </a>
+            <a href="#" class="flex items-center gap-3 hover:text-white hover:bg-white/5 transition-colors group text-slate-400 rounded-lg pt-2.5 pr-3 pb-2.5 pl-3">
+                <i data-lucide="book" class="w-4 h-4 group-hover:text-blue-400 transition-colors" stroke-width="1.5"></i>
+                <span class="text-sm font-light" style="">Plan</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 hover:text-white hover:bg-white/5 transition-colors group text-slate-400 rounded-lg pt-2.5 pr-3 pb-2.5 pl-3">
+                <i data-lucide="layers" class="w-4 h-4 group-hover:text-blue-400 transition-colors" stroke-width="1.5"></i>
+                <span class="text-sm font-light">Accounts</span>
+            </a>
+
+
+
+
+
+
+
+
+
+
+
+            <div class="pt-6 pb-2">
+                <p class="px-2 text-xs font-medium text-slate-600 mb-2 uppercase tracking-wider">More</p>
+                <div class="space-y-1">
+                    <a href="#" class="block px-3 py-1.5 text-xs text-slate-500 hover:text-slate-300">Data
+                        Disclaimer</a>
+                    <a href="#" class="block hover:text-slate-300 text-xs text-slate-500 pt-1.5 pr-3 pb-1.5 pl-3">API</a>
+                    <a href="#" class="block px-3 py-1.5 text-xs text-slate-500 hover:text-slate-300">Terms &amp;
+                        Conditions</a>
+                    <a href="#" class="block px-3 py-1.5 text-xs text-slate-500 hover:text-slate-300">Help Center</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="border-white/5 border-t pt-4 pr-4 pb-4 pl-4">
+            <div class="flex items-center justify-between mb-4 px-2">
+                <span class="text-xs text-slate-500">Dark Theme</span>
+                <div class="cursor-pointer bg-blue-600 w-8 h-4 rounded-full relative">
+                    <div class="absolute right-0.5 top-0.5 w-3 h-3 bg-white rounded-full shadow-sm"></div>
+                </div>
+            </div>
+            <div class="flex gap-4 px-2 mb-4 text-slate-500">
+                <i data-lucide="twitter" class="w-4 h-4 hover:text-blue-400 cursor-pointer" stroke-width="1.5"></i>
+                <i data-lucide="linkedin" class="w-4 h-4 hover:text-blue-400 cursor-pointer" stroke-width="1.5"></i>
+                <i data-lucide="youtube" class="w-4 h-4 hover:text-red-500 cursor-pointer" stroke-width="1.5"></i>
+                <i data-lucide="disc" class="w-4 h-4 hover:text-indigo-400 cursor-pointer" stroke-width="1.5"></i>
+            </div>
+            <button class="w-full py-2.5 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-lg text-white text-xs font-medium shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-shadow">Contact Us</button>
+            <p class="text-[10px] leading-relaxed text-slate-600 text-center mt-4">Copyright © 2026 Brando All Rights
+                Reserved.</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full relative overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-900/10 via-[#020408] to-[#020408]">
+
+        <!-- Header -->
+        <header class="flex z-20 bg-[#020408]/80 border-white/5 border-b pt-5 pr-8 pb-5 pl-8 backdrop-blur-md items-center justify-between">
+            <div class="flex items-center gap-4">
+                <h2 class="text-lg font-medium tracking-tight text-white">Aleno Search Engine</h2>
+            </div>
+
+            <div class="flex-1 max-w-2xl mx-12 relative group">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 group-focus-within:text-blue-400 transition-colors" stroke-width="1.5"></i>
+                <input type="text" placeholder="Search address, pair by symbol, name, contract or token" class="w-full bg-white/5 border border-white/5 rounded-full py-2.5 pl-11 pr-4 text-sm text-slate-300 placeholder:text-slate-600 focus:outline-none focus:border-blue-500/50 focus:bg-blue-900/5 transition-all">
+                <div class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded border border-white/10 text-[10px] text-slate-500">
+                    ⌘K</div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors border border-white/5 text-slate-400 relative">
+                    <div class="absolute top-2 right-2.5 w-1.5 h-1.5 bg-red-500 rounded-full border border-[#020408]"></div>
+                    <i data-lucide="bell" class="w-4 h-4" stroke-width="1.5"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Scrollable Content Area -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden no-scrollbar pt-8 pr-8 pb-8 pl-8">
+
+            <!-- Strategy Selector -->
+            <div class="mb-8">
+
+
+            </div>
+
+            <!-- Advanced Filter Section -->
+            <div class="bg-[#050A14] border-white/5 border rounded-2xl mb-8 relative overflow-hidden flex flex-col lg:flex-row divide-y lg:divide-y-0 lg:divide-x divide-white/5">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Module 1: Today's Trade Condition -->
+    <div class="lg:w-5/12 flex flex-col h-full pt-6 pr-6 pb-6 pl-6 relative">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-10">
+        <h3 class="text-sm font-medium text-slate-400 uppercase tracking-wider">Daily Performance</h3>
+        <button class="text-slate-500 hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-more-horizontal"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+        </button>
+    </div>
+
+    <!-- Speedometer Gauge -->
+    
+
+    <!-- Minimalist Data Grid -->
+    <div class="grid grid-cols-2 gap-x-12 gap-y-10 px-2">
+        <!-- Metric 1 -->
+        <div class="flex flex-col gap-1.5 group cursor-default">
+            <span class="text-xs text-slate-500 group-hover:text-slate-400 transition-colors">Net Profit</span>
+            <div class="flex items-baseline gap-2">
+                <span class="text-2xl font-medium text-white tracking-tight">+$1,240.50</span>
+            </div>
+            <span class="text-xs text-emerald-400 flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+                12.4%
+            </span>
+        </div>
+        
+        <!-- Metric 2 -->
+         <div class="flex flex-col gap-1.5 group cursor-default">
+            <span class="text-xs text-slate-500 group-hover:text-slate-400 transition-colors">Win Rate</span>
+            <div class="flex items-baseline gap-2">
+                <span class="text-2xl font-medium text-white tracking-tight">66.7%</span>
+            </div>
+            <span class="text-xs text-slate-500">8W / 4L</span>
+        </div>
+
+        <!-- Metric 3 -->
+        <div class="flex flex-col gap-1.5 group cursor-default">
+            <span class="text-xs text-slate-500 group-hover:text-slate-400 transition-colors">Trades Executed</span>
+            <div class="flex items-baseline gap-2">
+                <span class="text-2xl font-medium text-white tracking-tight">12</span>
+            </div>
+            <span class="text-xs text-slate-500">Vol $13.2k</span>
+        </div>
+
+        <!-- Metric 4 -->
+        <div class="flex flex-col gap-1.5 group cursor-default">
+            <span class="text-xs text-slate-500 group-hover:text-slate-400 transition-colors">Plan Compliance</span>
+            <div class="flex items-baseline gap-2">
+                <span class="text-2xl font-medium text-white tracking-tight">83%</span>
+            </div>
+            <span class="text-xs text-slate-500">10/12 Trades</span>
+        </div>
+    </div><div class="flex flex-col flex-shrink-0 mb-12 relative top-10 items-center justify-center">
+    <div class="w-72 h-40 relative">
+        <!-- Gauge SVG -->
+        <svg class="overflow-visible w-[288px] h-[160px]" viewBox="0 0 300 160" stroke-width="2" data-icon-replaced="true" style="color: rgb(203, 213, 225); width: 288px; height: 160px;">
+            <defs>
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#334155"></stop>
+                    <stop offset="20%" stop-color="#64748b"></stop>
+                    <stop offset="60%" stop-color="#10b981"></stop>
+                    <stop offset="100%" stop-color="#34d399"></stop>
+                </linearGradient>
+            </defs>
+            
+            <!-- Ticks -->
+            <g stroke="url(#gaugeGradient)" stroke-linecap="round" class="">
+                <!-- 0 -->
+                <line x1="30" y1="135" x2="50" y2="135" stroke-width="2.5"></line>
+                <!-- 10 -->
+                <line x1="36" y1="114" x2="48" y2="117" stroke-width="1.5"></line>
+                <!-- 20 -->
+                <line x1="47" y1="94" x2="58" y2="99" stroke-width="1.5"></line>
+                <!-- 30 -->
+                <line x1="63" y1="77" x2="72" y2="84" stroke-width="1.5"></line>
+                <!-- 40 -->
+                <line x1="83" y1="62" x2="91" y2="71" stroke-width="1.5"></line>
+                <!-- 50 (Center Top) -->
+                <line x1="150" y1="15" x2="150" y2="35" stroke-width="2.5" transform="rotate(-45, 150, 135)" class=""></line>
+                <line x1="106" y1="51" x2="113" y2="61" stroke-width="1.5"></line>
+                <line x1="150" y1="15" x2="150" y2="35" stroke-width="2.5"></line> <!-- 90 deg visual / 50 value -->
+                <line x1="194" y1="51" x2="187" y2="61" stroke-width="1.5"></line>
+                
+                <!-- Right Side -->
+                <line x1="217" y1="62" x2="209" y2="71" stroke-width="1.5"></line>
+                <line x1="237" y1="77" x2="228" y2="84" stroke-width="1.5"></line>
+                <line x1="253" y1="94" x2="242" y2="99" stroke-width="1.5"></line>
+                <line x1="264" y1="114" x2="252" y2="117" stroke-width="1.5"></line>
+                <line x1="270" y1="135" x2="250" y2="135" stroke-width="2.5"></line>
+                
+                <!-- Intermediary Ticks generated via transform for smoothness -->
+                <g transform="translate(150, 135)">
+                    <!-- Creating a spread of ticks via rotation -->
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(-80)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(-70)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(-60)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(-50)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(-40)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(-30)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(-20)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(-10)"></line>
+                    
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(10)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(20)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(30)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(40)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(50)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(60)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(70)"></line>
+                    <line y1="-120" y2="-112" stroke-width="1" transform="rotate(80)"></line>
+                </g>
+            </g>
+            
+            <!-- Labels -->
+            <text x="30" y="155" fill="#64748b" font-size="11" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">0</text>
+            <text x="150" y="30" fill="#64748b" font-size="11" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">50</text>
+            <text x="270" y="155" fill="#64748b" font-size="11" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">100</text>
+        </svg>
+
+        <!-- Needle Mechanism -->
+        <div class="absolute bottom-[25px] left-1/2 -translate-x-1/2 w-0 h-0 flex items-end justify-center">
+            <!-- Rotating Arm -->
+            <div id="gauge-needle-aura-eml837iyd2qh81cg" class="origin-bottom w-0 h-0 absolute bottom-0 transition-transform" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); transition-duration: 2000ms;">
+                <!-- Needle Shape -->
+                <svg width="16" height="110" viewBox="0 0 16 110" class="absolute bottom-[-8px] left-[-8px] drop-shadow-[0_0_10px_rgba(255,255,255,0.25)]">
+                    <defs>
+                        <linearGradient id="needleGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"></stop>
+                            <stop offset="80%" stop-color="#94a3b8"></stop>
+                            <stop offset="100%" stop-color="#475569"></stop>
+                        </linearGradient>
+                    </defs>
+                    <path d="M8 0 L14 100 L8 110 L2 100 Z" fill="url(#needleGradient)"></path>
+                </svg>
+            </div>
+            <!-- Pivot -->
+            <div class="w-5 h-5 bg-white rounded-full z-20 shadow-[0_2px_10px_rgba(0,0,0,0.5)] absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 border-[4px] border-[#0f172a]"></div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="text-center mt-2 relative z-30">
+         <div class="text-6xl font-semibold text-white tracking-tighter tabular-nums" id="gauge-score-val-aura-eml837iyd2qh81cg">0</div>
+         <div class="text-[10px] text-emerald-400 font-medium uppercase tracking-widest mt-1 border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 rounded-full inline-block">Excellent</div>
+    </div>
+
+    <!-- Animation Script -->
+    <script>
+        (function() {
+            setTimeout(() => {
+                const needle = document.getElementById('gauge-needle-aura-eml837iyd2qh81cg');
+                const scoreDisplay = document.getElementById('gauge-score-val-aura-eml837iyd2qh81cg');
+                const targetScore = 85;
+                
+                // 1. Animate Needle
+                // -90deg is 0, +90deg is 100
+                const degrees = -90 + (targetScore / 100 * 180);
+                if(needle) {
+                    needle.style.transform = `rotate(${degrees}deg)`;
+                }
+                
+                // 2. Animate Counter
+                if(scoreDisplay) {
+                    let startTimestamp = null;
+                    const duration = 2000;
+                    
+                    const step = (timestamp) => {
+                        if (!startTimestamp) startTimestamp = timestamp;
+                        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                        // Ease out cubic
+                        const ease = 1 - Math.pow(1 - progress, 3);
+                        
+                        scoreDisplay.innerText = Math.floor(ease * targetScore);
+                        
+                        if (progress < 1) {
+                            window.requestAnimationFrame(step);
+                        }
+                    };
+                    window.requestAnimationFrame(step);
+                }
+            }, 150);
+        })();
+    </script>
+</div>
+
+    <!-- Initialization Script -->
+    <script>
+        setTimeout(() => {
+            const gaugeCtx = document.getElementById('performanceGauge');
+            if (gaugeCtx && typeof Chart !== 'undefined') {
+                // Destroy existing chart if any
+                if (window.performanceGaugeChart instanceof Chart) {
+                    window.performanceGaugeChart.destroy();
+                }
+
+                window.performanceGaugeChart = new Chart(gaugeCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Score', 'Remaining'],
+                        datasets: [{
+                            data: [85, 15],
+                            backgroundColor: [
+                                (ctx) => {
+                                    const canvas = ctx.chart.ctx;
+                                    const gradient = canvas.createLinearGradient(0, 0, 200, 0);
+                                    gradient.addColorStop(0, '#3b82f6'); // blue-500
+                                    gradient.addColorStop(1, '#10b981'); // emerald-500
+                                    return gradient;
+                                },
+                                'rgba(255, 255, 255, 0.05)'
+                            ],
+                            borderWidth: 0,
+                            borderRadius: 40,
+                            hoverOffset: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        circumference: 180,
+                        rotation: -90,
+                        cutout: '88%',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { enabled: false }
+                        },
+                        animation: {
+                            animateScale: true,
+                            animateRotate: true
+                        }
+                    }
+                });
+            }
+        }, 50);
+    </script>
+</div>
+
+    <!-- Module 2: Today's Trade Reason -->
+    <div class="p-6 lg:w-7/12 bg-white/[0.01]">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-base font-medium text-white">Trade Reasoning Analysis</h3>
+            <div class="flex gap-2">
+                <span class="px-2 py-1 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/10">In Plan: 10</span>
+                <span class="px-2 py-1 rounded text-[10px] font-medium bg-rose-500/10 text-rose-400 border border-rose-500/10">Out of Plan: 2</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 h-[calc(100%-3rem)] gap-x-6 gap-y-6">
+            <!-- Green Part: Satisfied Plan -->
+            <div class="flex flex-col gap-3">
+                <div class="text-xs font-medium text-emerald-500 uppercase tracking-wider flex items-center gap-2 mb-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    Valid Reasons
+                </div>
+                
+                <div class="p-3 rounded-lg bg-emerald-500/[0.03] border border-emerald-500/10 hover:bg-emerald-500/[0.06] transition-colors cursor-default group">
+                    <p class="text-xs text-emerald-100 leading-relaxed">"Perfect retest of 4H support level on $AAPL with volume confirmation."</p>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span class="text-[9px] text-emerald-500/60 font-mono">#Trade-01</span>
+                        <span class="text-[9px] text-slate-500">10:32 AM</span>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-lg bg-emerald-500/[0.03] border border-emerald-500/10 hover:bg-emerald-500/[0.06] transition-colors cursor-default group">
+                    <p class="text-xs text-emerald-100 leading-relaxed">"Trend following entry on $GOOGL after consolidation breakout."</p>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span class="text-[9px] text-emerald-500/60 font-mono">#Trade-04</span>
+                        <span class="text-[9px] text-slate-500">11:15 AM</span>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-lg bg-emerald-500/[0.03] border border-emerald-500/10 hover:bg-emerald-500/[0.06] transition-colors cursor-default group">
+                    <p class="text-xs text-emerald-100 leading-relaxed">"Scaled out at target 2.0R as planned based on fib extension."</p>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span class="text-[9px] text-emerald-500/60 font-mono">#Trade-08</span>
+                        <span class="text-[9px] text-slate-500">02:45 PM</span>
+                    </div>
+                </div>
+                
+                 <div class="hover:bg-emerald-500/[0.06] transition-colors cursor-default group opacity-60 border-emerald-500/10 border rounded-lg pt-3 pr-3 pb-3 pl-3">
+                    <p class="text-xs text-emerald-100 leading-relaxed">"Supply zone rejection play with tight stop loss."</p>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span class="text-[9px] text-emerald-500/60 font-mono">#Trade-11</span>
+                        <span class="text-[9px] text-slate-500">03:30 PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Red Part: Out of Plan -->
+            <div class="flex flex-col gap-3 gap-x-3 gap-y-3">
+                <div class="text-xs font-medium text-rose-500 uppercase tracking-wider flex items-center gap-2 mb-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                    Deviations
+                </div>
+
+                <div class="p-3 rounded-lg bg-rose-500/[0.03] border border-rose-500/10 hover:bg-rose-500/[0.06] transition-colors cursor-default group">
+                    <p class="text-xs text-rose-100 leading-relaxed">"FOMO entry on green candle without pullback. Violated entry rule #3."</p>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span class="text-[9px] text-rose-500/60 font-mono">#Trade-03</span>
+                        <span class="text-[9px] text-slate-500">10:55 AM</span>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-lg bg-rose-500/[0.03] border border-rose-500/10 hover:bg-rose-500/[0.06] transition-colors cursor-default group">
+                    <p class="text-xs text-rose-100 leading-relaxed">"Moved stop loss further down hoping for reversal. Emotional decision."</p>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span class="text-[9px] text-rose-500/60 font-mono">#Trade-07</span>
+                        <span class="text-[9px] text-slate-500">01:20 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialize Chart -->
+    <script>
+        // Wait for element to be inserted
+        setTimeout(() => {
+            const ctx = document.getElementById('tradeScoreChart');
+            if (ctx && typeof Chart !== 'undefined') {
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Score', 'Remaining'],
+                        datasets: [{
+                            data: [85, 15],
+                            backgroundColor: [
+                                '#3b82f6', // blue-500
+                                'rgba(255, 255, 255, 0.05)'
+                            ],
+                            borderWidth: 0,
+                            borderRadius: 20,
+                            cutout: '85%',
+                            circumference: 360,
+                            rotation: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { enabled: false }
+                        },
+                        animation: {
+                            animateScale: true,
+                            animateRotate: true
+                        }
+                    }
+                });
+            }
+        }, 100);
+    </script>
+</div>
+
+            <!-- Table Section -->
+            <div class="">
+                <div class="flex mb-4 items-center justify-between">
+                    <h3 class="text-sm font-medium text-white mr-2 ml-6">Transation History</h3>
+                </div>
+
+                <div class="rounded-xl border border-white/5 bg-[#050A14]">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="">
+                                <tr class="text-[10px] uppercase text-slate-500 tracking-wider border-white/5 border-b">
+                                    <th class="font-medium pt-4 pr-4 pb-4 pl-6">Symbol</th>
+
+                                    <th class="font-medium pt-4 pr-4 pb-4 pl-4">Labels</th>
+                                    <th class="font-medium text-right pt-4 pr-4 pb-4 pl-4">Volumn</th>
+                                    <th class="font-medium text-right pt-4 pr-4 pb-4 pl-4">Volume swapped</th>
+                                    <th class="py-4 px-4 font-medium text-right">P&amp;L</th>
+                                    <th class="py-4 px-4 font-medium text-right">ROI</th>
+                                    <th class="font-medium text-right pt-4 pr-4 pb-4 pl-4">Investment use rate</th>
+                                    <th class="font-medium text-right pt-4 pr-4 pb-4 pl-4">Exposure token count</th>
+                                    <th class="font-medium pt-4 pr-4 pb-4 pl-4">Transaction Time</th>
+                                    <th class="font-medium pt-4 pr-4 pb-4 pl-4" style="">Rating</th>
+                                    <th class="py-4 px-4 font-medium text-center w-16">
+                                        <span class="sr-only">Add</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-xs font-light text-slate-300 divide-y divide-white/5">
+
+                                <!-- Row 1 -->
+                                <tr class="hover:bg-white/[0.02] transition-colors group">
+                                    <td class="text-blue-400 font-mono pt-3 pr-4 pb-3 pl-6">AAPL-APPLE</td>
+                                    <td class="pt-3 pr-4 pb-3 pl-4">
+                                        <div class="flex -space-x-1">
+                                            <div class="w-5 h-5 rounded-full bg-orange-500 border border-[#050A14] flex items-center justify-center text-[8px] text-white">
+                                                ₿</div>
+                                            <div class="w-5 h-5 rounded-full bg-blue-500 border border-[#050A14] flex items-center justify-center text-[8px] text-white">
+                                                Ξ</div>
+                                            <div class="w-5 h-5 rounded-full bg-slate-700 border border-[#050A14] flex items-center justify-center text-[8px] text-white">
+                                                +2</div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 text-right">1</td>
+                                    <td class="py-3 px-4 text-right">$1101.64</td>
+                                    <td class="py-3 px-4 text-right text-green-400">$168.55</td>
+                                    <td class="py-3 px-4 text-right text-green-400">+5.00%</td>
+                                    <td class="text-right pt-3 pr-4 pb-3 pl-4">1.87</td>
+                                    <td class="py-3 px-4 text-right">5</td>
+                                    <td class="text-slate-400 pt-3 pr-4 pb-3 pl-4">20251215</td>
+                                    <td class="py-3 px-4 text-slate-400">Medium</td>
+                                    <td class="text-center pt-3 pr-4 pb-3 pl-4">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevrons-left-right-ellipsis" class="lucide lucide-chevrons-left-right-ellipsis fill-blue-500/20 cursor-pointer w-[14px] h-[14px]" aria-hidden="true" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(59, 130, 246); width: 14px; height: 14px;"><path d="M12 12h.01"></path><path d="M16 12h.01"></path><path d="m17 7 5 5-5 5"></path><path d="m7 7-5 5 5 5"></path><path d="M8 12h.01"></path></svg><div id="trade-panel-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-[2px] z-[99] hidden transition-opacity duration-300 opacity-0" onclick="toggleTradePanel(false)"></div><div id="trade-panel" class="fixed inset-y-0 right-0 w-[500px] xl:w-[600px] bg-[#020408] border-l border-white/5 z-[100] transform translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] flex flex-col shadow-2xl shadow-black font-sans">
+        
+        <!-- Header -->
+        <div class="px-6 py-5 border-b border-white/5 flex items-center justify-between bg-[#03060D]">
+            <div>
+                <h2 class="text-base font-semibold text-white tracking-tight">Trade Journal</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Record and analyze your trade execution</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="flex items-center gap-2 px-3 py-1.5 bg-blue-600/10 hover:bg-blue-600/20 text-blue-400 border border-blue-500/20 rounded-md text-xs font-medium transition-colors group">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                    Share Trade
+                </button>
+                <button onclick="toggleTradePanel(false)" class="p-1.5 text-slate-500 hover:text-white transition-colors rounded-md hover:bg-white/5">
+                    <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Trade Summary Card -->
+        <div class="px-6 pt-6 pb-2">
+            <div class="bg-gradient-to-br from-slate-900 to-[#050A14] border border-white/5 rounded-xl p-5 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <i data-lucide="trending-up" class="w-24 h-24 text-blue-500"></i>
+                </div>
+                
+                <div class="flex justify-between items-start relative z-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center">
+                            <span class="text-xs font-bold text-white">USD</span>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-lg font-semibold text-white tracking-tight">USDJPY</h3>
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-rose-500/10 text-rose-400 border border-rose-500/10 uppercase tracking-wide">Sell</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-slate-400 mt-1">
+                                <span class="font-mono text-slate-300">110.001</span>
+                                <i data-lucide="arrow-right" class="w-3 h-3 text-slate-600" stroke-width="1.5"></i>
+                                <span class="font-mono text-slate-300">110.003</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-right">
+                        <div class="flex items-center justify-end gap-1.5 text-emerald-400">
+                            <i data-lucide="trending-up" class="w-3.5 h-3.5" stroke-width="2"></i>
+                            <span class="text-xl font-semibold tracking-tight">$68.67</span>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider font-medium">Net Profit</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="px-6 border-b border-white/5 mt-2">
+            <div class="flex items-center gap-6 overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('metrics')" class="tab-btn active text-xs font-medium py-3 border-b-2 border-blue-500 text-blue-400 transition-colors relative">
+                    Trade Metrics
+                </button>
+                <button onclick="switchTab('journal')" class="tab-btn text-xs font-medium py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-300 transition-colors relative">
+                    Journal
+                </button>
+                <button onclick="switchTab('ai')" class="tab-btn text-xs font-medium py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-300 transition-colors relative flex items-center gap-1.5">
+                    AI Insights <span class="px-1 py-0.5 rounded text-[9px] bg-gradient-to-r from-indigo-500 to-purple-500 text-white">PRO</span>
+                </button>
+                <button onclick="switchTab('chart')" class="tab-btn text-xs font-medium py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-300 transition-colors relative flex items-center gap-1.5">
+                    Charts <span class="px-1 py-0.5 rounded text-[9px] bg-blue-500/10 text-blue-400 border border-blue-500/10">BETA</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-6 bg-[#020408]">
+            
+            <!-- Tab: Metrics -->
+            <div id="tab-metrics" class="tab-content space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-300">
+                <!-- Section 1 -->
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mb-4">Trade Information</h4>
+                    <div class="grid grid-cols-3 gap-y-6 gap-x-4">
+                        <div>
+                            <span class="text-[10px] text-slate-500 block mb-1">Order Type</span>
+                            <span class="px-2 py-1 rounded text-[10px] font-medium bg-rose-500/10 text-rose-400 border border-rose-500/10">Sell</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block mb-1">Symbol</span>
+                            <span class="text-sm text-slate-200 font-medium">USDJPY</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block mb-1">Lots</span>
+                            <span class="text-sm text-slate-200 font-medium">0.10</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block mb-1">Open Time</span>
+                            <span class="text-xs text-slate-300 font-mono">Feb 2 2026, 11:01 PM</span>
+                        </div>
+                        <div class="col-span-2">
+                            <span class="text-[10px] text-slate-500 block mb-1">Close Time</span>
+                            <span class="text-xs text-slate-300 font-mono">Feb 2 2026, 11:35 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div class="pt-6 border-t border-white/5">
+                    <h4 class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mb-4">Price Summary</h4>
+                    <div class="grid grid-cols-3 gap-y-6 gap-x-4">
+                        <div>
+                            <span class="text-[10px] text-slate-500 block mb-1">Open Price</span>
+                            <span class="text-sm text-slate-200 font-mono">110.00110</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block mb-1">Close Price</span>
+                            <span class="text-sm text-slate-200 font-mono">110.00300</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3 -->
+                <div class="pt-6 border-t border-white/5">
+                    <h4 class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mb-4">Transaction Costs</h4>
+                    <div class="grid grid-cols-3 gap-y-6 gap-x-4">
+                        <div>
+                            <span class="text-[10px] text-slate-500 block mb-1">Commission</span>
+                            <span class="text-sm text-slate-200 font-mono">-0.50</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block mb-1">Swap</span>
+                            <span class="text-sm text-rose-400 font-mono">-0.20</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block mb-1">Fee</span>
+                            <span class="text-sm text-slate-200 font-mono">0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4 -->
+                <div class="pt-6 border-t border-white/5">
+                    <h4 class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mb-4">Trade Results</h4>
+                    <div class="grid grid-cols-3 gap-y-6 gap-x-4">
+                        <div>
+                            <span class="text-[10px] text-slate-500 block mb-1">Gross Profit</span>
+                            <span class="text-sm text-blue-400 font-mono font-medium">69.37</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block mb-1">Net Profit</span>
+                            <span class="text-sm text-emerald-400 font-mono font-medium">68.67</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block mb-1">Percent Gain</span>
+                            <span class="text-sm text-blue-400 font-mono font-medium">0.26%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Journal -->
+            <div id="tab-journal" class="tab-content hidden h-full flex flex-col">
+                <div class="border border-white/10 rounded-lg bg-white/5 flex flex-col h-[400px]">
+                    <!-- Toolbar -->
+                    <div class="flex items-center gap-1 p-2 border-b border-white/5 bg-[#050A14] rounded-t-lg">
+                        <button class="p-1.5 text-slate-400 hover:text-white hover:bg-white/5 rounded transition-colors"><i data-lucide="bold" class="w-3.5 h-3.5"></i></button>
+                        <button class="p-1.5 text-slate-400 hover:text-white hover:bg-white/5 rounded transition-colors"><i data-lucide="italic" class="w-3.5 h-3.5"></i></button>
+                        <button class="p-1.5 text-slate-400 hover:text-white hover:bg-white/5 rounded transition-colors"><i data-lucide="list" class="w-3.5 h-3.5"></i></button>
+                        <div class="w-px h-4 bg-white/10 mx-1"></div>
+                        <button class="p-1.5 text-slate-400 hover:text-white hover:bg-white/5 rounded transition-colors"><i data-lucide="link" class="w-3.5 h-3.5"></i></button>
+                        <button class="p-1.5 text-slate-400 hover:text-white hover:bg-white/5 rounded transition-colors"><i data-lucide="image" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                    <!-- Editor -->
+                    <textarea class="flex-1 bg-transparent p-4 text-sm text-slate-300 focus:outline-none resize-none font-mono leading-relaxed" placeholder="Write your trade reflection here... (Markdown supported)">## Entry Analysis
+    entered based on 4H resistance rejection.
+    - Confluence: RSI Divergence
+    - Volume: Declining on push up
+    
+    ## Exit Strategy
+    Target hit at 1.5R.
+                    </textarea>
+                    <div class="p-2 border-t border-white/5 flex justify-between items-center bg-[#050A14] rounded-b-lg">
+                        <span class="text-[10px] text-slate-500">Markdown enabled</span>
+                        <button class="px-3 py-1 bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-medium rounded transition-colors">Save Entry</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Chart -->
+            <div id="tab-chart" class="tab-content hidden h-full">
+                <div class="h-[400px] w-full rounded-xl overflow-hidden border border-white/10 bg-[#050A14] relative">
+                    <!-- TradingView Widget Placeholder -->
+                    <div class="tradingview-widget-container h-full w-full">
+                      <div id="tradingview_widget" class="h-full w-full"></div>
+                      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                           <div class="text-center">
+                               <i data-lucide="candlestick-chart" class="w-8 h-8 text-slate-600 mx-auto mb-2"></i>
+                               <p class="text-xs text-slate-500">Interactive Chart Loaded</p>
+                           </div>
+                      </div>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 rounded-lg bg-blue-500/5 border border-blue-500/10 flex gap-3">
+                     <i data-lucide="info" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
+                     <p class="text-xs text-blue-200/80 leading-relaxed">Chart displays execution points. Green arrow indicates buy entry, Red arrow indicates sell entry.</p>
+                </div>
+            </div>
+            
+            <!-- Tab: AI & Others (Placeholder) -->
+            <div id="tab-ai" class="tab-content hidden">
+                <div class="flex flex-col items-center justify-center h-64 text-center">
+                    <div class="w-12 h-12 rounded-full bg-indigo-500/10 flex items-center justify-center mb-4">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-indigo-400"></i>
+                    </div>
+                    <h3 class="text-sm font-medium text-white mb-2">AI Analysis Generating...</h3>
+                    <p class="text-xs text-slate-500 max-w-[200px]">Our models are analyzing your trade execution against historical patterns.</p>
+                </div>
+            </div>
+    
+        </div>
+    </div><script>
+        // Panel Toggle Logic
+        const openBtn = document.currentScript.previousElementSibling;
+        const panel = document.getElementById('trade-panel');
+        const overlay = document.getElementById('trade-panel-overlay');
+    
+        // Attach click to the chevron icon
+        if(openBtn) {
+            openBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent bubbling
+                toggleTradePanel(true);
+            });
+        }
+    
+        function toggleTradePanel(show) {
+            if(show) {
+                overlay.classList.remove('hidden');
+                // Small delay to allow display:block to apply before opacity transition
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    panel.classList.remove('translate-x-full');
+                }, 10);
+                document.body.style.overflow = 'hidden';
+                
+                // Re-render icons inside panel if needed
+                if(window.lucide) lucide.createIcons();
+            } else {
+                overlay.classList.add('opacity-0');
+                panel.classList.add('translate-x-full');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+                document.body.style.overflow = '';
+            }
+        }
+    
+        // Tab Switching Logic
+        window.switchTab = function(tabName) {
+            // Update Buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('text-blue-400', 'border-blue-500');
+                btn.classList.add('text-slate-500', 'border-transparent');
+            });
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.remove('text-slate-500', 'border-transparent');
+            activeBtn.classList.add('text-blue-400', 'border-blue-500');
+    
+            // Update Content
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+    
+            // Initialize Chart if needed
+            if(tabName === 'chart') {
+                // Load TradingView logic here if authentic, for now just placeholder
+            }
+        };
+    </script>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 2 -->
+                                <tr class="hover:bg-white/[0.02] transition-colors group">
+                                    <td class="text-blue-400 font-mono pt-3 pr-4 pb-3 pl-6">GOOG-ALPHABET</td>
+                                    <td class="py-3 px-4">
+                                        <div class="flex -space-x-1">
+                                            <div class="w-5 h-5 rounded-full bg-purple-500 border border-[#050A14]"></div>
+                                            <div class="w-5 h-5 rounded-full bg-pink-500 border border-[#050A14]"></div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 text-right">2</td>
+                                    <td class="py-3 px-4 text-right">$1101.64</td>
+                                    <td class="text-green-400 text-right pt-3 pr-4 pb-3 pl-4">$160.34</td>
+                                    <td class="py-3 px-4 text-right text-green-400">+8.00%</td>
+                                    <td class="py-3 px-4 text-right">2.11</td>
+                                    <td class="text-right pt-3 pr-4 pb-3 pl-4">8</td>
+                                    <td class="text-slate-400 pt-3 pr-4 pb-3 pl-4" style="">20251230</td>
+                                    <td class="py-3 px-4 text-slate-400">High</td>
+                                    <td class="text-center pt-3 pr-4 pb-3 pl-4">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevrons-left-right-ellipsis" class="lucide lucide-chevrons-left-right-ellipsis lucide-star hover:text-blue-500 cursor-pointer w-[14px] h-[14px]" aria-hidden="true" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(59, 130, 246); width: 14px; height: 14px;"><path d="M12 12h.01"></path><path d="M16 12h.01"></path><path d="m17 7 5 5-5 5"></path><path d="m7 7-5 5 5 5"></path><path d="M8 12h.01"></path></svg>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 3 -->
+                                <tr class="hover:bg-white/[0.02] transition-colors group">
+                                    <td class="text-blue-400 font-mono pt-3 pr-4 pb-3 pl-6">600036-招商银行</td>
+                                    <td class="py-3 px-4">
+                                        <div class="flex -space-x-1">
+                                            <div class="w-5 h-5 rounded-full bg-green-500 border border-[#050A14]"></div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 text-right">3</td>
+                                    <td class="py-3 px-4 text-right">$1101.64</td>
+                                    <td class="py-3 px-4 text-right text-green-400">$1101.64</td>
+                                    <td class="py-3 px-4 text-right text-green-400">+14.00%</td>
+                                    <td class="py-3 px-4 text-right">3.27</td>
+                                    <td class="py-3 px-4 text-right">14</td>
+                                    <td class="text-slate-400 pt-3 pr-4 pb-3 pl-4" style="">20251217</td>
+                                    <td class="py-3 px-4 text-slate-400">High</td>
+                                    <td class="text-center pt-3 pr-4 pb-3 pl-4">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevrons-left-right-ellipsis" class="lucide lucide-chevrons-left-right-ellipsis lucide-star hover:text-blue-500 cursor-pointer w-[14px] h-[14px]" aria-hidden="true" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(59, 130, 246); width: 14px; height: 14px;"><path d="M12 12h.01"></path><path d="M16 12h.01"></path><path d="m17 7 5 5-5 5"></path><path d="m7 7-5 5 5 5"></path><path d="M8 12h.01"></path></svg>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 4 -->
+                                <tr class="hover:bg-white/[0.02] transition-colors group">
+                                    <td class="text-blue-400 font-mono pt-3 pr-4 pb-3 pl-6">518880-黄金ETF</td>
+                                    <td class="py-3 px-4">
+                                        <!-- No Label -->
+                                    </td>
+                                    <td class="py-3 px-4 text-right">4</td>
+                                    <td class="py-3 px-4 text-right">$1101.64</td>
+                                    <td class="py-3 px-4 text-right text-green-400">$335.28</td>
+                                    <td class="py-3 px-4 text-right text-blue-400">+3.00%</td>
+                                    <td class="py-3 px-4 text-right">0.88</td>
+                                    <td class="text-right pt-3 pr-4 pb-3 pl-4">3</td>
+                                    <td class="text-slate-400 pt-3 pr-4 pb-3 pl-4">High</td>
+                                    <td class="py-3 px-4 text-slate-400">Low</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevrons-left-right-ellipsis" class="lucide lucide-chevrons-left-right-ellipsis fill-blue-500/20 cursor-pointer" aria-hidden="true" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(59, 130, 246);"><path d="M12 12h.01"></path><path d="M16 12h.01"></path><path d="m17 7 5 5-5 5"></path><path d="m7 7-5 5 5 5"></path><path d="M8 12h.01"></path></svg>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 5 -->
+                                <tr class="hover:bg-white/[0.02] transition-colors group">
+                                    <td class="text-blue-400 font-mono pt-3 pr-4 pb-3 pl-6">0x0467sd099db9...</td>
+                                    <td class="py-3 px-4">
+                                        <div class="flex -space-x-1">
+                                            <div class="w-5 h-5 rounded-full bg-indigo-500 border border-[#050A14]"></div>
+                                            <div class="w-5 h-5 rounded-full bg-cyan-500 border border-[#050A14]"></div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 text-right">5</td>
+                                    <td class="py-3 px-4 text-right">$1101.64</td>
+                                    <td class="py-3 px-4 text-right text-green-400">$2899.28</td>
+                                    <td class="py-3 px-4 text-right text-green-400">+12.00%</td>
+                                    <td class="text-right pt-3 pr-4 pb-3 pl-4">1.32</td>
+                                    <td class="py-3 px-4 text-right">12</td>
+                                    <td class="py-3 px-4 text-slate-400">Low</td>
+                                    <td class="py-3 px-4 text-slate-400">Low</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <i data-lucide="star" class="w-3.5 h-3.5 text-slate-600 hover:text-blue-500 cursor-pointer"></i>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 6 -->
+                                <tr class="hover:bg-white/[0.02] transition-colors group">
+                                    <td class="py-3 pl-6 pr-4 text-blue-400 font-mono">0x0467sd099db9...</td>
+                                    <td class="pt-3 pr-4 pb-3 pl-4">
+                                        <div class="flex -space-x-1">
+                                            <div class="w-5 h-5 rounded-full bg-teal-500 border border-[#050A14]"></div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 text-right">6</td>
+                                    <td class="py-3 px-4 text-right">$1101.64</td>
+                                    <td class="py-3 px-4 text-right text-green-400">$168.55</td>
+                                    <td class="py-3 px-4 text-right text-blue-400">+2.00%</td>
+                                    <td class="text-right pt-3 pr-4 pb-3 pl-4">1.87</td>
+                                    <td class="text-right pt-3 pr-4 pb-3 pl-4">5</td>
+                                    <td class="text-slate-400 pt-3 pr-4 pb-3 pl-4">Medium</td>
+                                    <td class="py-3 px-4 text-slate-400">Medium</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <i data-lucide="star" class="w-3.5 h-3.5 text-slate-600 hover:text-blue-500 cursor-pointer"></i>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 7 -->
+                                <tr class="hover:bg-white/[0.02] transition-colors group">
+                                    <td class="py-3 pl-6 pr-4 text-blue-400 font-mono">0x0467sd099db9...</td>
+                                    <td class="py-3 px-4">
+                                        <div class="flex -space-x-1">
+                                            <div class="w-5 h-5 rounded-full bg-yellow-500 border border-[#050A14]"></div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 text-right">7</td>
+                                    <td class="py-3 px-4 text-right">$1101.64</td>
+                                    <td class="py-3 px-4 text-right text-green-400">$160.34</td>
+                                    <td class="py-3 px-4 text-right text-green-400">+7.00%</td>
+                                    <td class="py-3 px-4 text-right">2.11</td>
+                                    <td class="py-3 px-4 text-right">8</td>
+                                    <td class="py-3 px-4 text-slate-400">High</td>
+                                    <td class="py-3 px-4 text-slate-400">High</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <i data-lucide="star" class="w-3.5 h-3.5 text-blue-500 fill-blue-500/20 cursor-pointer"></i>
+                                    </td>
+                                </tr>
+                                <!-- Row 8 -->
+                                <tr class="hover:bg-white/[0.02] transition-colors group">
+                                    <td class="py-3 pl-6 pr-4 text-blue-400 font-mono">0x0467sd099db9...</td>
+                                    <td class="py-3 px-4 -multi">
+                                        <!-- No Label -->
+                                    </td>
+                                    <td class="py-3 px-4 text-right">8</td>
+                                    <td class="py-3 px-4 text-right">$1101.64</td>
+                                    <td class="py-3 px-4 text-right text-red-400">-$1101.64</td>
+                                    <td class="py-3 px-4 text-right text-red-400">-1.00%</td>
+                                    <td class="py-3 px-4 text-right">3.27</td>
+                                    <td class="py-3 px-4 text-right">14</td>
+                                    <td class="py-3 px-4 text-slate-400">Low</td>
+                                    <td class="py-3 px-4 text-slate-400">Low</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <i data-lucide="star" class="w-3.5 h-3.5 text-slate-600 hover:text-blue-500 cursor-pointer"></i>
+                                    </td>
+                                </tr>
+                                <!-- Row 9 -->
+                                <tr class="hover:bg-white/[0.02] transition-colors group">
+                                    <td class="py-3 pl-6 pr-4 text-blue-400 font-mono">0x0467sd099db9...</td>
+                                    <td class="py-3 px-4">
+                                        <div class="flex -space-x-1">
+                                            <div class="w-5 h-5 rounded-full bg-violet-500 border border-[#050A14]"></div>
+                                            <div class="w-5 h-5 rounded-full bg-emerald-500 border border-[#050A14]"></div>
+                                            <div class="w-5 h-5 rounded-full bg-rose-500 border border-[#050A14]"></div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 text-right">9</td>
+                                    <td class="py-3 px-4 text-right">$1101.64</td>
+                                    <td class="py-3 px-4 text-right text-green-400">$335.28</td>
+                                    <td class="py-3 px-4 text-right text-blue-400">+3.00%</td>
+                                    <td class="py-3 px-4 text-right">0.88</td>
+                                    <td class="py-3 px-4 text-right">3</td>
+                                    <td class="text-slate-400 pt-3 pr-4 pb-3 pl-4">High</td>
+                                    <td class="py-3 px-4 text-slate-400">High</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <i data-lucide="star" class="w-3.5 h-3.5 text-blue-500 fill-blue-500/20 cursor-pointer"></i>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination Footer -->
+                    <div class="flex items-center justify-between border-t border-white/5 px-4 py-3">
+                        <div class="text-[11px] text-slate-500 font-medium">
+                            Showing <span class="text-slate-300">1-9</span> of <span class="text-slate-300">24</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="flex items-center justify-center w-7 h-7 rounded-md text-slate-500 hover:text-white hover:bg-white/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"></path></svg>
+                            </button>
+                            <div class="flex items-center gap-1">
+                                <button class="w-7 h-7 flex items-center justify-center rounded-md text-[10px] font-medium bg-blue-600/10 text-blue-400 border border-blue-500/20">1</button>
+                                <button class="w-7 h-7 flex items-center justify-center rounded-md text-[10px] font-medium text-slate-500 hover:text-white hover:bg-white/5 transition-colors">2</button>
+                                <button class="w-7 h-7 flex items-center justify-center rounded-md text-[10px] font-medium text-slate-500 hover:text-white hover:bg-white/5 transition-colors">3</button>
+                            </div>
+                            <button class="flex items-center justify-center w-7 h-7 rounded-md text-slate-500 hover:text-white hover:bg-white/5 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Spacing -->
+            <div class="h-12"></div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+
+
+
+
+</body></html>
